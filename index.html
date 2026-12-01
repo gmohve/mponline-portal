@@ -1,0 +1,3176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPOnline — Citizen e-Governance Portal (G2C Prototype)</title>
+  <meta name="description" content="Self-contained Government-to-Citizen (G2C) e-Governance portal prototype for Madhya Pradesh with bilingual English/Hindi support, GIGW accessibility, live application tracking, digital receipts, and kiosk officer panel." />
+  <meta property="og:title" content="MPOnline — Citizen e-Governance Portal (G2C Prototype)" />
+  <meta property="og:description" content="Self-contained Government-to-Citizen (G2C) e-Governance portal prototype for Madhya Pradesh with bilingual English/Hindi support, GIGW accessibility, live application tracking, digital receipts, and kiosk officer panel." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --navy: #0B2F5B;
+      --blue: #154C8C;
+      --blue-hover: #0F3A6E;
+      --saffron: #E65100;
+      --saffron-hover: #C84400;
+      --saffron-soft: #FFF4EC;
+      --white: #FFFFFF;
+      --bg: #F4F6F9;
+      --surface-alt: #EDF2F8;
+      --border: #D1D9E6;
+      --text: #102033;
+      --text-muted: #475569;
+      --green: #15803D;
+      --green-soft: #ECFDF3;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --red: #B91C1C;
+      --red-soft: #FEF2F2;
+      --blue-soft: #EFF6FF;
+      --radius: 8px;
+      --radius-lg: 10px;
+      --shadow: 0 2px 6px rgba(11, 47, 91, 0.06);
+      --shadow-lg: 0 12px 32px rgba(11, 47, 91, 0.18);
+      --focus-ring: 0 0 0 3px rgba(230, 81, 0, 0.35);
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--blue);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 1000;
+      background: var(--saffron);
+      color: var(--white);
+      padding: 12px 18px;
+      font-weight: 700;
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .skip-link:focus {
+      left: 8px;
+      top: 8px;
+      border-radius: 4px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* GIGW Top Utility Bar */
+    .gigw-bar {
+      background-color: var(--navy);
+      color: var(--white);
+      border-bottom: 3px solid var(--saffron);
+      font-size: 0.875rem;
+    }
+
+    .gigw-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    .gigw-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8125rem;
+      color: #E2E8F0;
+    }
+
+    .gigw-left a {
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .gigw-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .utility-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 6px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .utility-btn {
+      background: transparent;
+      color: var(--white);
+      border: 0;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .utility-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .utility-btn.active {
+      background: var(--saffron);
+      color: var(--white);
+    }
+
+    .utility-btn + .utility-btn {
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    /* Official Portal Header */
+    .portal-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1 1 300px;
+    }
+
+    .emblem-box {
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: clamp(1.125rem, 2.2vw, 1.55rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      margin: 3px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-seal {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.8125rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Notice Ticker */
+    .ticker-wrap {
+      background: #FEF7F0;
+      border-bottom: 1px solid #F6D2B5;
+      color: var(--navy);
+      overflow: hidden;
+    }
+
+    .ticker-inner {
+      display: flex;
+      align-items: stretch;
+      min-height: 44px;
+    }
+
+    .ticker-label {
+      flex-shrink: 0;
+      background: var(--saffron);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .ticker-viewport {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 0 12px;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 48px;
+      white-space: nowrap;
+      animation: ticker-scroll 34s linear infinite;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .ticker-wrap:hover .ticker-track,
+    .ticker-wrap:focus-within .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track {
+        animation: none;
+        white-space: normal;
+        padding: 8px 0;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+    }
+
+    /* Navigation Tabs */
+    .main-nav {
+      background: var(--blue);
+      border-bottom: 1px solid #0C3668;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px 0;
+      list-style: none;
+      margin: 0;
+    }
+
+    .nav-tab-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: #E8F0FA;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+    }
+
+    .nav-tab-btn[aria-selected="true"] {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--white);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding-top: 24px;
+      padding-bottom: 40px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.375rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .section-header p {
+      margin: 4px 0 0;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    /* Quick Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    /* Service Cards Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--blue);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(11, 47, 91, 0.1);
+      border-top-color: var(--saffron);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .service-code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .service-title {
+      margin: 0 0 6px;
+      font-size: 1.075rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .service-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .service-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .meta-val {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .docs-badge {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--blue-soft);
+      border: 1px solid #C7DCF7;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.8125rem;
+      color: #163C6B;
+    }
+
+    .docs-badge strong {
+      color: var(--navy);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--saffron);
+      color: var(--white);
+      border-color: var(--saffron);
+    }
+
+    .btn-primary:hover {
+      background: var(--saffron-hover);
+      border-color: var(--saffron-hover);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .btn-navy:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-alt);
+      border-color: var(--blue);
+    }
+
+    .btn-danger {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: #FECACA;
+    }
+
+    .btn-danger:hover {
+      background: #FEE2E2;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Card Surface */
+    .panel-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    /* Forms & Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .req-star {
+      color: var(--red);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="password"],
+    input[type="search"],
+    select,
+    textarea {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid #B7C4D6;
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--text);
+      width: 100%;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .field-error {
+      font-size: 0.8125rem;
+      color: var(--red);
+      font-weight: 600;
+      min-height: 1.1em;
+    }
+
+    .input-invalid {
+      border-color: var(--red) !important;
+      background: #FFF9F9 !important;
+    }
+
+    .doc-checklist {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--blue);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Tracker Tab */
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .search-row input {
+      flex: 1 1 240px;
+    }
+
+    .sample-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .sample-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--navy);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--saffron);
+      background: var(--saffron-soft);
+    }
+
+    /* 4-Stage Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+      position: relative;
+    }
+
+    .step-node {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.875rem;
+      background: #CBD5E1;
+      color: #334155;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .step-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .step-node.done {
+      background: var(--green-soft);
+      border-color: #86EFAC;
+    }
+
+    .step-node.done .step-num {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .step-node.done .step-title {
+      color: #14532D;
+    }
+
+    .step-node.current {
+      background: var(--amber-soft);
+      border-color: #FCD34D;
+    }
+
+    .step-node.current .step-num {
+      background: var(--saffron);
+      color: var(--white);
+    }
+
+    .step-node.current .step-title {
+      color: #7C2D12;
+    }
+
+    .step-node.rejected {
+      background: var(--red-soft);
+      border-color: #FCA5A5;
+    }
+
+    .step-node.rejected .step-num {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .step-node.rejected .step-title {
+      color: #7F1D1D;
+    }
+
+    /* Status Pill (Functional State Label) */
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .status-approved {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: #86EFAC;
+    }
+
+    .status-verification {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: #FDE68A;
+    }
+
+    .status-pending {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: #BFDBFE;
+    }
+
+    .status-rejected {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: #FECACA;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+
+    .detail-cell span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .detail-cell strong {
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    /* e-Governance Framework Tab */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .smart-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .smart-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--saffron);
+      border-radius: 8px;
+      padding: 14px 12px;
+    }
+
+    .smart-letter {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .smart-card h4 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+      color: var(--blue);
+    }
+
+    .smart-card p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .arch-diagram {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    /* Officer Admin Panel */
+    .pin-gate {
+      max-width: 460px;
+      margin: 24px auto;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .pin-hint {
+      background: var(--saffron-soft);
+      border: 1px solid #F6D2B5;
+      color: #7C2D12;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin: 12px 0 16px;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .admin-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1 1 520px;
+    }
+
+    .admin-filters input {
+      flex: 2 1 200px;
+    }
+
+    .admin-filters select {
+      flex: 1 1 150px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 0.875rem;
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--white);
+      text-align: left;
+      padding: 12px 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tr:hover td {
+      background: #F8FAFC;
+    }
+
+    .action-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 210px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .mini-input {
+      min-height: 44px;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 47, 91, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 900;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      min-width: 44px;
+      min-height: 44px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--white);
+      border-radius: 6px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--saffron);
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .service-banner {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    /* Official Receipt & Digital Certificate */
+    .receipt-box {
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      padding: 18px;
+      background: var(--white);
+    }
+
+    .receipt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 0;
+      margin-bottom: 14px;
+    }
+
+    .receipt-table th,
+    .receipt-table td {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .receipt-table th {
+      background: var(--surface-alt);
+      color: var(--navy);
+      width: 38%;
+    }
+
+    .cert-frame {
+      border: 4px double var(--navy);
+      padding: 20px;
+      background: #FCFDFE;
+      border-radius: 6px;
+      position: relative;
+    }
+
+    .cert-title {
+      text-align: center;
+      border-bottom: 2px solid var(--saffron);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cert-title h4 {
+      margin: 6px 0 2px;
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+
+    .cert-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Toast Feedback */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: 8px;
+      border-left: 4px solid var(--saffron);
+      box-shadow: var(--shadow-lg);
+      font-weight: 600;
+      font-size: 0.9rem;
+      z-index: 1200;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: calc(100vw - 32px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .portal-footer {
+      background: var(--navy);
+      color: #E2E8F0;
+      border-top: 4px solid var(--saffron);
+      padding: 22px 0;
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .footer-academic {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+
+    .footer-sub {
+      color: #CBD5E1;
+      font-size: 0.8125rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .smart-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stepper {
+        grid-template-columns: 1fr;
+      }
+      .details-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .smart-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .doc-checklist {
+        grid-template-columns: 1fr;
+      }
+      .header-seal {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .nav-tab-btn {
+        justify-content: center;
+        font-size: 0.84rem;
+        padding: 8px 8px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .stats-strip,
+      .details-grid,
+      .smart-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print Stylesheet for Receipt & Digital Certificate */
+    @media print {
+      body > *:not(.print-active) {
+        display: none !important;
+      }
+      .print-active {
+        position: static !important;
+        display: block !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      .print-active .modal-dialog {
+        box-shadow: none !important;
+        border: 0 !important;
+        max-height: none !important;
+        max-width: 100% !important;
+      }
+      .print-active .modal-header,
+      .print-active .modal-actions,
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skipToMain">Skip to Main Content</a>
+
+  <!-- GIGW Top Utility Bar -->
+  <div class="gigw-bar" role="region" aria-label="Accessibility and Language Controls">
+    <div class="container gigw-inner">
+      <div class="gigw-left">
+        <span data-i18n="govtTag">Government of Madhya Pradesh | Citizen Portal</span>
+        <a href="#main-content" data-i18n="skipToMain">Skip to Main Content</a>
+      </div>
+      <div class="gigw-controls">
+        <div class="utility-group" role="group" aria-label="Font Size Controls">
+          <button type="button" class="utility-btn" id="fontDecBtn" title="Decrease font size" aria-label="Decrease font size">A-</button>
+          <button type="button" class="utility-btn active" id="fontResetBtn" title="Default font size" aria-label="Default font size">A</button>
+          <button type="button" class="utility-btn" id="fontIncBtn" title="Increase font size" aria-label="Increase font size">A+</button>
+        </div>
+        <div class="utility-group" role="group" aria-label="Language Selector">
+          <button type="button" class="utility-btn active" id="langEnBtn" aria-pressed="true">English</button>
+          <button type="button" class="utility-btn" id="langHiBtn" aria-pressed="false">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Portal Header -->
+  <header class="portal-header">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <div class="emblem-box" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="29" stroke="#0B2F5B" stroke-width="2.5" fill="#F4F6F9"/>
+            <circle cx="32" cy="32" r="22" stroke="#E65100" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <path d="M32 13L35.5 22H28.5L32 13Z" fill="#0B2F5B"/>
+            <rect x="21" y="24" width="22" height="16" rx="2" fill="#154C8C"/>
+            <path d="M25 29H39M25 33H39M25 37H34" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 44H46" stroke="#E65100" stroke-width="3" stroke-linecap="round"/>
+            <text x="32" y="53" text-anchor="middle" font-size="7" font-weight="bold" fill="#0B2F5B">MP-G2C</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 data-i18n="portalTitle">MPOnline — Citizen e-Governance Portal (G2C Prototype)</h1>
+          <p data-i18n="portalSubtitle">Department of Science &amp; Technology, Govt. of Madhya Pradesh (Academic Prototype)</p>
+        </div>
+      </div>
+      <div class="header-seal">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L4 5V11C4 16.25 7.4 21.05 12 22.5C16.6 21.05 20 16.25 20 11V5L12 2Z" stroke="#E65100" stroke-width="2" fill="#FFF4EC"/>
+          <path d="M9 12L11 14L15 10" stroke="#0B2F5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span data-i18n="sealText">GIGW &amp; Digital India Compliant</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notice Ticker -->
+  <div class="ticker-wrap" role="region" aria-label="Citizen Notices">
+    <div class="container ticker-inner">
+      <div class="ticker-label">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span data-i18n="tickerBadge">UPDATES</span>
+      </div>
+      <div class="ticker-viewport">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Navigation Tabs -->
+  <nav class="main-nav" aria-label="Primary Portal Sections">
+    <div class="container">
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab-btn" role="tab" id="tab-services" aria-controls="panel-services" aria-selected="true" data-tab="services">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/></svg>
+          <span data-i18n="navServices">Citizen Services</span>
+        </button>
+        <button type="button" class="nav-tab-btn" role="tab" id="tab-track" aria-controls="panel-track" aria-selected="false" data-tab="track">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span data-i18n="navTrack">Track Application</span>
+        </button>
+        <button type="button" class="nav-tab-btn" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="false" data-tab="info">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 10V16M12 7.5H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span data-i18n="navInfo">e-Governance Info</span>
+        </button>
+        <button type="button" class="nav-tab-btn" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" data-tab="admin">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="2"/></svg>
+          <span data-i18n="navAdmin">Kiosk / Officer Login</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Viewport -->
+  <main id="main-content" class="container">
+    <!-- TAB 1: CITIZEN SERVICES -->
+    <section id="panel-services" class="tab-panel active" role="tabpanel" aria-labelledby="tab-services">
+      <div class="stats-strip" aria-label="Portal Statistics">
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="statTotalLabel">Applications Processed</span>
+          <span class="stat-value tabular" id="statTotalApps">3</span>
+          <span class="stat-sub" data-i18n="statTotalSub">Live Portal Registry</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="statServicesLabel">Active G2C Services</span>
+          <span class="stat-value tabular">6</span>
+          <span class="stat-sub" data-i18n="statServicesSub">e-District &amp; Samagra</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="statSlaLabel">Average SLA</span>
+          <span class="stat-value tabular" data-i18n="statSlaValue">7 Days</span>
+          <span class="stat-sub" data-i18n="statSlaSub">MP Public Service Guarantee</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="statModeLabel">Portal Mode</span>
+          <span class="stat-value" data-i18n="statModeValue">G2C / Kiosk</span>
+          <span class="stat-sub" data-i18n="statModeSub">Citizen Self-Service</span>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="servicesHeading">Online Citizen Services Directory</h2>
+          <p data-i18n="servicesSubheading">Select a Madhya Pradesh e-District or Samagra service below to submit an online application and receive an instant digital acknowledgment.</p>
+        </div>
+      </div>
+
+      <div class="services-grid" id="servicesGrid"></div>
+    </section>
+
+    <!-- TAB 2: TRACK APPLICATION -->
+    <section id="panel-track" class="tab-panel" role="tabpanel" aria-labelledby="tab-track">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="trackHeading">Track Application Status</h2>
+          <p data-i18n="trackSubheading">Enter your 10-character Application ID (e.g., MP20261001) to view real-time processing stage and download approved certificates.</p>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <form id="trackForm" class="search-row" novalidate>
+          <label for="trackInput" class="sr-only" data-i18n="trackInputLabel">Application ID</label>
+          <input type="text" id="trackInput" class="mono" placeholder="Enter Application ID (e.g. MP20261001)" autocomplete="off" />
+          <button type="submit" class="btn btn-navy" data-i18n="trackBtn">Check Status</button>
+        </form>
+        <div class="sample-chips" id="sampleChipsContainer"></div>
+      </div>
+
+      <div id="trackResultArea"></div>
+    </section>
+
+    <!-- TAB 3: E-GOVERNANCE FRAMEWORK -->
+    <section id="panel-info" class="tab-panel" role="tabpanel" aria-labelledby="tab-info">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="infoHeading">e-Governance Framework &amp; Portal Audit</h2>
+          <p data-i18n="infoSubheading">Academic architecture overview mapping National e-Governance Plan (NeGP), SMART Governance, and GIGW standards to this MPOnline G2C prototype.</p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <article class="panel-card">
+          <h3 style="margin-top:0; color:var(--navy);" data-i18n="modelsTitle">1. Core e-Governance Interaction Models</h3>
+          <p style="font-size:0.9375rem; color:var(--text-muted);" data-i18n="modelsIntro">This portal demonstrates two primary service-delivery interactions defined under Digital India:</p>
+          <ul style="padding-left:20px; margin-bottom:0; font-size:0.9375rem; display:grid; gap:10px;">
+            <li data-i18n="modelG2C"><strong>G2C (Government-to-Citizen):</strong> Citizens directly browse 6 public services, check transparent fees/SLAs, submit applications online, receive an instant Application ID receipt, and track live status without visiting government offices.</li>
+            <li data-i18n="modelG2G"><strong>G2G (Government-to-Government):</strong> Internal verification workflow between Kiosk Operators (initial document scrutiny) and Tehsildar / Revenue Officers (final approval &amp; digital issuance) demonstrated via the Officer Admin Panel.</li>
+          </ul>
+        </article>
+
+        <article class="panel-card">
+          <h3 style="margin-top:0; color:var(--navy);" data-i18n="negpTitle">2. NeGP, e-District MMP &amp; GIGW Standards</h3>
+          <ul style="padding-left:20px; margin-bottom:0; font-size:0.9375rem; display:grid; gap:10px;">
+            <li data-i18n="negpItem1"><strong>e-District Mission Mode Project:</strong> Covers high-volume citizen-centric certificates (Domicile, Income, Caste, Birth/Death) under MP Public Services Guarantee Act SLA timelines.</li>
+            <li data-i18n="negpItem2"><strong>GIGW Accessibility Compliance:</strong> Implements Bilingual UI (English / हिन्दी), A-/A/A+ font scaling, Skip-to-Main-Content landmark, 44px touch targets, and WCAG AA color contrast.</li>
+            <li data-i18n="negpItem3"><strong>Zero-Dependency Architecture:</strong> Built strictly with semantic HTML5, CSS3 Grid/Flexbox, and Vanilla JS + LocalStorage persistence for offline-safe academic evaluation.</li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="panel-card">
+        <h3 style="margin-top:0; color:var(--navy);" data-i18n="smartTitle">3. SMART Governance Principles Implementation</h3>
+        <div class="smart-grid">
+          <div class="smart-card">
+            <div class="smart-letter">S</div>
+            <h4 data-i18n="smartS">Simple</h4>
+            <p data-i18n="smartSDesc">Clean bilingual forms with clear document checklists and mobile-friendly 44px controls.</p>
+          </div>
+          <div class="smart-card">
+            <div class="smart-letter">M</div>
+            <h4 data-i18n="smartM">Moral</h4>
+            <p data-i18n="smartMDesc">Fixed statutory fee display (₹20–₹40 or Free) eliminates hidden charges and middlemen.</p>
+          </div>
+          <div class="smart-card">
+            <div class="smart-letter">A</div>
+            <h4 data-i18n="smartA">Accountable</h4>
+            <p data-i18n="smartADesc">Every submission generates a unique MP2026XXXX ID with officer verification remarks.</p>
+          </div>
+          <div class="smart-card">
+            <div class="smart-letter">R</div>
+            <h4 data-i18n="smartR">Responsive</h4>
+            <p data-i18n="smartRDesc">Defined SLA timelines (3 to 15 days) and live notice ticker for policy updates.</p>
+          </div>
+          <div class="smart-card">
+            <div class="smart-letter">T</div>
+            <h4 data-i18n="smartT">Transparent</h4>
+            <p data-i18n="smartTDesc">4-stage visual workflow tracker and instant printable digital receipts &amp; certificates.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel-card">
+        <h3 style="margin-top:0; color:var(--navy);" data-i18n="archTitle">4. End-to-End G2C &amp; G2G Workflow Architecture</h3>
+        <div class="arch-diagram">
+          <svg viewBox="0 0 860 170" width="100%" style="min-width:640px; height:auto; display:block;" role="img" aria-label="G2C and G2G Application Lifecycle Architecture">
+            <rect x="10" y="30" width="175" height="96" rx="8" fill="#FFFFFF" stroke="#154C8C" stroke-width="2"/>
+            <text x="97" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#0B2F5B">1. Citizen (G2C)</text>
+            <text x="97" y="83" text-anchor="middle" font-size="11" fill="#475569">Select Service &amp; Submit</text>
+            <text x="97" y="102" text-anchor="middle" font-size="11" fill="#E65100" font-weight="bold">ID: MP2026XXXX</text>
+
+            <path d="M188 78H225" stroke="#0B2F5B" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+            <rect x="230" y="30" width="175" height="96" rx="8" fill="#EFF6FF" stroke="#154C8C" stroke-width="2"/>
+            <text x="317" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#0B2F5B">2. Kiosk Scrutiny</text>
+            <text x="317" y="83" text-anchor="middle" font-size="11" fill="#475569">Aadhaar &amp; Doc Check</text>
+            <text x="317" y="102" text-anchor="middle" font-size="11" fill="#154C8C" font-weight="bold">LocalStorage Sync</text>
+
+            <path d="M408 78H445" stroke="#0B2F5B" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+            <rect x="450" y="30" width="175" height="96" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+            <text x="537" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#7C2D12">3. Tehsildar (G2G)</text>
+            <text x="537" y="83" text-anchor="middle" font-size="11" fill="#475569">Officer Verification</text>
+            <text x="537" y="102" text-anchor="middle" font-size="11" fill="#B45309" font-weight="bold">Remarks &amp; Approval</text>
+
+            <path d="M628 78H665" stroke="#0B2F5B" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+            <rect x="670" y="30" width="175" height="96" rx="8" fill="#ECFDF3" stroke="#15803D" stroke-width="2"/>
+            <text x="757" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532D">4. Digital Delivery</text>
+            <text x="757" y="83" text-anchor="middle" font-size="11" fill="#475569">Live Tracker Update</text>
+            <text x="757" y="102" text-anchor="middle" font-size="11" fill="#15803D" font-weight="bold">Printable Certificate</text>
+
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B2F5B"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 4: KIOSK / OFFICER ADMIN PANEL -->
+    <section id="panel-admin" class="tab-panel" role="tabpanel" aria-labelledby="tab-admin">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="adminHeading">Kiosk / Officer Admin Panel</h2>
+          <p data-i18n="adminSubheading">Authorized portal for MPOnline Kiosk Operators and Revenue Officers to scrutinize, verify, approve, or reject citizen applications.</p>
+        </div>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="adminPinGate" class="pin-gate">
+        <h3 style="margin:0 0 6px; color:var(--navy);" data-i18n="pinTitle">Officer Authentication Required</h3>
+        <p style="margin:0; font-size:0.9rem; color:var(--text-muted);" data-i18n="pinDesc">Enter your 4-digit Kiosk / Officer Security PIN to access live application records.</p>
+        <div class="pin-hint" data-i18n="pinHint">Demo Evaluation PIN: 1234</div>
+        <form id="pinForm" novalidate>
+          <div class="form-group">
+            <label for="pinInput" data-i18n="pinLabel">Security PIN</label>
+            <input type="password" id="pinInput" class="mono" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" />
+            <div class="field-error" id="pinError"></div>
+          </div>
+          <button type="submit" class="btn btn-navy btn-full" style="margin-top:8px;" data-i18n="pinUnlockBtn">Unlock Officer Panel</button>
+        </form>
+      </div>
+
+      <!-- Unlocked Admin Dashboard -->
+      <div id="adminDashboard" style="display:none;">
+        <div class="stats-strip" id="adminStatsStrip"></div>
+
+        <div class="panel-card">
+          <div class="admin-toolbar">
+            <div class="admin-filters">
+              <label for="adminSearch" class="sr-only">Search applications</label>
+              <input type="search" id="adminSearch" placeholder="Search by ID, Applicant Name, or Service..." />
+              <label for="adminStatusFilter" class="sr-only">Filter by Status</label>
+              <select id="adminStatusFilter">
+                <option value="ALL" data-i18n="filterAllStatus">All Statuses</option>
+                <option value="Pending Kiosk Scrutiny" data-i18n="statusPending">Pending Kiosk Scrutiny</option>
+                <option value="Under Tehsildar Verification" data-i18n="statusVerification">Under Tehsildar Verification</option>
+                <option value="Approved" data-i18n="statusApproved">Approved</option>
+                <option value="Rejected" data-i18n="statusRejected">Rejected</option>
+              </select>
+              <label for="adminDistrictFilter" class="sr-only">Filter by District</label>
+              <select id="adminDistrictFilter">
+                <option value="ALL" data-i18n="filterAllDistricts">All Districts</option>
+                <option value="Chhindwara">Chhindwara</option>
+                <option value="Bhopal">Bhopal</option>
+                <option value="Indore">Indore</option>
+                <option value="Jabalpur">Jabalpur</option>
+                <option value="Gwalior">Gwalior</option>
+              </select>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-danger" id="resetDemoBtn" data-i18n="resetDemoBtn">Reset Demo Data</button>
+              <button type="button" class="btn btn-outline" id="lockAdminBtn" data-i18n="lockBtn">Lock Panel</button>
+            </div>
+          </div>
+
+          <div id="resetConfirmBar" style="display:none; background:var(--red-soft); border:1px solid #FECACA; border-radius:6px; padding:12px; margin-bottom:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <span style="font-weight:700; color:var(--red); font-size:0.9rem;" data-i18n="resetConfirmText">Restore the 3 default sample applications and remove custom submissions?</span>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-danger" id="confirmResetBtn" data-i18n="confirmResetBtn">Yes, Reset Data</button>
+              <button type="button" class="btn btn-outline" id="cancelResetBtn" data-i18n="cancelBtn">Cancel</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thAppId">App ID &amp; Date</th>
+                  <th data-i18n="thApplicant">Applicant &amp; Mobile</th>
+                  <th data-i18n="thService">Service &amp; District</th>
+                  <th data-i18n="thCurrentStatus">Current Status</th>
+                  <th data-i18n="thOfficerAction">Officer Workflow Update</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Academic Government Footer -->
+  <footer class="portal-footer">
+    <div class="container footer-inner">
+      <div class="footer-academic" data-i18n="footerMain">
+        Submitted as e-Governance Mini Project | B.Tech / Diploma CSE (5th Semester) | Developed by: Girish Mohve (Roll No: 24023C04017) | Govt. Polytechnic College, Khirsadoh (RGPV)
+      </div>
+      <div class="footer-sub" data-i18n="footerSub">
+        Academic G2C Prototype inspired by MPOnline &amp; e-District Madhya Pradesh | Works 100% offline with LocalStorage persistence
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Form & Receipt Modal -->
+  <div class="modal-backdrop" id="applyModal" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="applyModalTitle" data-i18n="modalApplyTitle">Citizen Service Application</h3>
+        <button type="button" class="modal-close" id="closeApplyModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="applyModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Digital Certificate Preview Modal -->
+  <div class="modal-backdrop" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="certModalTitle" data-i18n="modalCertTitle">Official Digital Certificate Preview</h3>
+        <button type="button" class="modal-close" id="closeCertModal" aria-label="Close certificate preview">&times;</button>
+      </div>
+      <div class="modal-body" id="certModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Accessible Toast -->
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "mponline_g2c_applications_v1";
+      const ADMIN_PIN = "1234";
+
+      const SERVICES = [
+        {
+          id: "domicile",
+          code: "MP-ED-01",
+          fee: 40,
+          sla: 7,
+          nameEn: "Domicile Certificate",
+          nameHi: "मूल निवासी प्रमाण पत्र",
+          descEn: "Official proof of permanent residence in Madhya Pradesh for education, scholarships, and state recruitment.",
+          descHi: "शिक्षा, छात्रवृत्ति और राज्य भर्ती के लिए मध्य प्रदेश में स्थायी निवास का आधिकारिक प्रमाण।",
+          docsEn: "Aadhaar, Self-Declaration, Address Proof",
+          docsHi: "आधार कार्ड, स्व-घोषणा पत्र, पता प्रमाण",
+          icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3L21 10.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
+        },
+        {
+          id: "income",
+          code: "MP-ED-02",
+          fee: 40,
+          sla: 7,
+          nameEn: "Income Certificate",
+          nameHi: "आय प्रमाण पत्र",
+          descEn: "Annual family income certification issued by Tehsildar for fee waivers, welfare schemes, and EWS eligibility.",
+          descHi: "शुल्क छूट, कल्याणकारी योजनाओं और ईडब्ल्यूएस पात्रता हेतु तहसीलदार द्वारा जारी वार्षिक आय प्रमाण।",
+          docsEn: "Aadhaar, Income Declaration, Address Proof",
+          docsHi: "आधार कार्ड, आय स्व-घोषणा, पता प्रमाण",
+          icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 4h11M6 9h11M6 4c4 0 6 2 6 5s-2 5-6 5h1l7 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        },
+        {
+          id: "caste",
+          code: "MP-ED-03",
+          fee: 40,
+          sla: 15,
+          nameEn: "Caste Certificate",
+          nameHi: "जाति प्रमाण पत्र",
+          descEn: "Digital caste verification certificate (SC/ST/OBC) linked with revenue records and Samagra portal.",
+          descHi: "राजस्व अभिलेख और समग्र पोर्टल से लिंक डिजिटल जाति प्रमाण पत्र (SC/ST/OBC)।",
+          docsEn: "Aadhaar, Family Genealogy, Address Proof",
+          docsHi: "आधार कार्ड, वंशावली / पटवारी रिपोर्ट, पता प्रमाण",
+          icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6c0 5.25 3.4 10.05 8 11.5 4.6-1.45 8-6.25 8-11.5V5l-8-3Z" stroke="currentColor" stroke-width="2"/><path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: "birth_death",
+          code: "MP-ED-04",
+          fee: 30,
+          sla: 5,
+          nameEn: "Birth / Death Certificate",
+          nameHi: "जन्म / मृत्यु प्रमाण पत्र",
+          descEn: "Municipal and Gram Panchayat civil registration extract for birth or death records with QR verification.",
+          descHi: "क्यूआर सत्यापन के साथ नगर निगम एवं ग्राम पंचायत जन्म या मृत्यु पंजीकरण प्रमाण पत्र।",
+          docsEn: "Hospital Slip / Informant ID, Address Proof",
+          docsHi: "अस्पताल पर्ची / सूचक आईडी, पता प्रमाण",
+          icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: "samagra",
+          code: "MP-SM-05",
+          fee: 20,
+          sla: 3,
+          nameEn: "Samagra ID Family Update",
+          nameHi: "समग्र आईडी सुधार",
+          descEn: "Member addition, e-KYC linkage, name/DOB correction, and family profile update on MP Samagra database.",
+          descHi: "मध्य प्रदेश समग्र डेटाबेस में सदस्य जोड़ना, ई-केवाईसी लिंकिंग और नाम/जन्मतिथि सुधार।",
+          docsEn: "Aadhaar, Family Samagra ID, Address Proof",
+          docsHi: "आधार कार्ड, परिवार समग्र आईडी, पता प्रमाण",
+          icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="2"/><path d="M16 14.2c2.8.4 5 2.7 5 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: "grievance",
+          code: "MP-GR-06",
+          fee: 0,
+          sla: 7,
+          nameEn: "CM Helpline / Local Grievance",
+          nameHi: "लोक शिकायत निवारण",
+          descEn: "Register civic complaints, pension delays, water/electricity issues, or public service grievance redressal.",
+          descHi: "नागरिक शिकायतें, पेंशन विलंब, जल/विद्युत समस्याएं या लोक सेवा शिकायत निवारण दर्ज करें।",
+          docsEn: "Citizen ID, Self-Declaration, Address Proof",
+          docsHi: "नागरिक पहचान पत्र, स्व-घोषणा, पता प्रमाण",
+          icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
+        }
+      ];
+
+      const SEED_APPLICATIONS = [
+        {
+          id: "MP20261001",
+          serviceId: "domicile",
+          serviceCode: "MP-ED-01",
+          serviceNameEn: "Domicile Certificate",
+          serviceNameHi: "मूल निवासी प्रमाण पत्र",
+          fee: 40,
+          sla: 7,
+          applicantName: "Rohan Verma",
+          guardianName: "Suresh Verma",
+          aadhaarMask: "XXXX-XXXX-4821",
+          mobile: "9826011234",
+          district: "Chhindwara",
+          address: "Ward 14, Civil Lines, Chhindwara",
+          docs: ["Aadhaar Card", "Self-Declaration", "Address Proof"],
+          status: "Approved",
+          remarks: "Verified by Tehsildar Chhindwara. Digital certificate issued.",
+          submittedAt: "2026-11-20T10:15:00.000Z",
+          updatedAt: "2026-11-25T15:40:00.000Z"
+        },
+        {
+          id: "MP20261002",
+          serviceId: "income",
+          serviceCode: "MP-ED-02",
+          serviceNameEn: "Income Certificate",
+          serviceNameHi: "आय प्रमाण पत्र",
+          fee: 40,
+          sla: 7,
+          applicantName: "Ananya Sharma",
+          guardianName: "Rajesh Sharma",
+          aadhaarMask: "XXXX-XXXX-7390",
+          mobile: "9425022345",
+          district: "Bhopal",
+          address: "Arera Colony, E-4/112, Bhopal",
+          docs: ["Aadhaar Card", "Self-Declaration", "Address Proof"],
+          status: "Under Tehsildar Verification",
+          remarks: "Kiosk scrutiny completed. Forwarded to Tehsildar Huzur, Bhopal.",
+          submittedAt: "2026-11-26T11:30:00.000Z",
+          updatedAt: "2026-11-28T09:20:00.000Z"
+        },
+        {
+          id: "MP20261003",
+          serviceId: "caste",
+          serviceCode: "MP-ED-03",
+          serviceNameEn: "Caste Certificate",
+          serviceNameHi: "जाति प्रमाण पत्र",
+          fee: 40,
+          sla: 15,
+          applicantName: "Vikram Singh",
+          guardianName: "Mahendra Singh",
+          aadhaarMask: "XXXX-XXXX-9104",
+          mobile: "9755033456",
+          district: "Jabalpur",
+          address: "Napier Town, Block C, Jabalpur",
+          docs: ["Aadhaar Card", "Self-Declaration", "Address Proof"],
+          status: "Pending Kiosk Scrutiny",
+          remarks: "Application queued for initial Kiosk document verification.",
+          submittedAt: "2026-11-29T14:05:00.000Z",
+          updatedAt: "2026-11-29T14:05:00.000Z"
+        }
+      ];
+
+      const I18N = {
+        en: {
+          skipToMain: "Skip to Main Content",
+          govtTag: "Government of Madhya Pradesh | Citizen Portal",
+          portalTitle: "MPOnline — Citizen e-Governance Portal (G2C Prototype)",
+          portalSubtitle: "Department of Science & Technology, Govt. of Madhya Pradesh (Academic Prototype)",
+          sealText: "GIGW & Digital India Compliant",
+          tickerBadge: "UPDATES",
+          tickerItems: [
+            "e-District Domicile & Income Certificate processing time reduced to 7 working days.",
+            "Samagra e-KYC & family profile updates now available online at ₹20 statutory fee.",
+            "Track any MP2026XXXX application live and download digitally signed certificates.",
+            "CM Helpline / Local Grievance Registration is 100% Free for all Madhya Pradesh citizens."
+          ],
+          navServices: "Citizen Services",
+          navTrack: "Track Application",
+          navInfo: "e-Governance Info",
+          navAdmin: "Kiosk / Officer Login",
+          statTotalLabel: "Applications Processed",
+          statTotalSub: "Live Portal Registry",
+          statServicesLabel: "Active G2C Services",
+          statServicesSub: "e-District & Samagra",
+          statSlaLabel: "Average SLA",
+          statSlaValue: "7 Days",
+          statSlaSub: "MP Public Service Guarantee",
+          statModeLabel: "Portal Mode",
+          statModeValue: "G2C / Kiosk",
+          statModeSub: "Citizen Self-Service",
+          servicesHeading: "Online Citizen Services Directory",
+          servicesSubheading: "Select a Madhya Pradesh e-District or Samagra service below to submit an online application and receive an instant digital acknowledgment.",
+          feeLabel: "Statutory Fee",
+          slaLabel: "Service SLA",
+          daysUnit: "Working Days",
+          freeLabel: "Free",
+          docsLabel: "Required Docs:",
+          applyBtn: "Apply Now",
+          trackHeading: "Track Application Status",
+          trackSubheading: "Enter your 10-character Application ID (e.g., MP20261001) to view real-time processing stage and download approved certificates.",
+          trackInputLabel: "Application ID",
+          trackPlaceholder: "Enter Application ID (e.g. MP20261001)",
+          trackBtn: "Check Status",
+          sampleTry: "Quick Test IDs:",
+          trackEmptyTitle: "Enter an Application ID to Track",
+          trackEmptyDesc: "Use one of the sample IDs above or submit a new application from Citizen Services.",
+          trackNotFoundTitle: "No Record Found",
+          trackNotFoundDesc: "Please check the Application ID (format: MP2026XXXX) and try again.",
+          step1Title: "Application Submitted",
+          step1Sub: "Digital receipt generated",
+          step2Title: "Pending Kiosk Scrutiny",
+          step2Sub: "Aadhaar & doc verification",
+          step3Title: "Under Tehsildar Verification",
+          step3Sub: "Revenue officer review",
+          step4Title: "Approved / Certificate Ready",
+          step4Sub: "Digitally signed issuance",
+          step4RejectedTitle: "Application Rejected",
+          step4RejectedSub: "See officer remarks below",
+          downloadCertBtn: "Download Digital Certificate",
+          lblApplicant: "Applicant Name",
+          lblGuardian: "Father's / Husband's Name",
+          lblService: "Service Applied",
+          lblDistrict: "District",
+          lblAadhaar: "Samagra / Aadhaar",
+          lblSubmitted: "Submitted On",
+          lblStatus: "Current Status",
+          lblRemarks: "Officer Remarks",
+          lblFee: "Fee Paid",
+          infoHeading: "e-Governance Framework & Portal Audit",
+          infoSubheading: "Academic architecture overview mapping National e-Governance Plan (NeGP), SMART Governance, and GIGW standards to this MPOnline G2C prototype.",
+          modelsTitle: "1. Core e-Governance Interaction Models",
+          modelsIntro: "This portal demonstrates two primary service-delivery interactions defined under Digital India:",
+          modelG2C: "G2C (Government-to-Citizen): Citizens directly browse 6 public services, check transparent fees/SLAs, submit applications online, receive an instant Application ID receipt, and track live status without visiting government offices.",
+          modelG2G: "G2G (Government-to-Government): Internal verification workflow between Kiosk Operators (initial document scrutiny) and Tehsildar / Revenue Officers (final approval & digital issuance) demonstrated via the Officer Admin Panel.",
+          negpTitle: "2. NeGP, e-District MMP & GIGW Standards",
+          negpItem1: "e-District Mission Mode Project: Covers high-volume citizen-centric certificates (Domicile, Income, Caste, Birth/Death) under MP Public Services Guarantee Act SLA timelines.",
+          negpItem2: "GIGW Accessibility Compliance: Implements Bilingual UI (English / हिन्दी), A-/A/A+ font scaling, Skip-to-Main-Content landmark, 44px touch targets, and WCAG AA color contrast.",
+          negpItem3: "Zero-Dependency Architecture: Built strictly with semantic HTML5, CSS3 Grid/Flexbox, and Vanilla JS + LocalStorage persistence for offline-safe academic evaluation.",
+          smartTitle: "3. SMART Governance Principles Implementation",
+          smartS: "Simple",
+          smartSDesc: "Clean bilingual forms with clear document checklists and mobile-friendly 44px controls.",
+          smartM: "Moral",
+          smartMDesc: "Fixed statutory fee display (₹20–₹40 or Free) eliminates hidden charges and middlemen.",
+          smartA: "Accountable",
+          smartADesc: "Every submission generates a unique MP2026XXXX ID with officer verification remarks.",
+          smartR: "Responsive",
+          smartRDesc: "Defined SLA timelines (3 to 15 days) and live notice ticker for policy updates.",
+          smartT: "Transparent",
+          smartTDesc: "4-stage visual workflow tracker and instant printable digital receipts & certificates.",
+          archTitle: "4. End-to-End G2C & G2G Workflow Architecture",
+          adminHeading: "Kiosk / Officer Admin Panel",
+          adminSubheading: "Authorized portal for MPOnline Kiosk Operators and Revenue Officers to scrutinize, verify, approve, or reject citizen applications.",
+          pinTitle: "Officer Authentication Required",
+          pinDesc: "Enter your 4-digit Kiosk / Officer Security PIN to access live application records.",
+          pinHint: "Demo Evaluation PIN: 1234",
+          pinLabel: "Security PIN",
+          pinUnlockBtn: "Unlock Officer Panel",
+          pinErrorMsg: "Invalid PIN. Please enter the demo PIN (1234) to unlock.",
+          filterAllStatus: "All Statuses",
+          filterAllDistricts: "All Districts",
+          adminSearchPlaceholder: "Search by ID, Applicant Name, or Service...",
+          resetDemoBtn: "Reset Demo Data",
+          lockBtn: "Lock Panel",
+          resetConfirmText: "Restore the 3 default sample applications and remove custom submissions?",
+          confirmResetBtn: "Yes, Reset Data",
+          cancelBtn: "Cancel",
+          thAppId: "App ID & Date",
+          thApplicant: "Applicant & Mobile",
+          thService: "Service & District",
+          thCurrentStatus: "Current Status",
+          thOfficerAction: "Officer Workflow Update",
+          updateBtn: "Save",
+          viewTrackerBtn: "View in Tracker",
+          remarksPlaceholder: "Enter verification / rejection remarks...",
+          noRecordsFound: "No applications match the current search or filter criteria.",
+          modalApplyTitle: "Citizen Service Application",
+          modalCertTitle: "Official Digital Certificate Preview",
+          formFullName: "Full Name",
+          formGuardianName: "Father's / Husband's Name",
+          formAadhaar: "12-Digit Samagra / Aadhaar Number",
+          formMobile: "Mobile Number (10 Digits)",
+          formDistrict: "District",
+          selectDistrict: "-- Select District --",
+          formAddress: "Address / Ward / Village",
+          formDocsTitle: "Document Upload Verification Checklist (Simulated)",
+          docAadhaar: "Aadhaar Card",
+          docDecl: "Self-Declaration",
+          docAddress: "Address Proof",
+          submitAppBtn: "Submit Application & Generate Receipt",
+          receiptTitle: "Official Digital Acknowledgment Receipt",
+          receiptSubtitle: "MPOnline e-District Citizen Portal (G2C)",
+          copyIdBtn: "Copy Application ID",
+          printReceiptBtn: "Print / Save Receipt",
+          trackNowBtn: "Track This Application",
+          closeBtn: "Close",
+          errName: "Please enter applicant full name (min 3 characters).",
+          errGuardian: "Please enter Father's / Husband's name (min 3 characters).",
+          errAadhaar: "Enter a valid 12-digit Samagra or Aadhaar number.",
+          errMobile: "Enter a valid 10-digit Indian mobile number.",
+          errDistrict: "Please select a district.",
+          errAddress: "Please enter complete address / ward (min 5 characters).",
+          errDocs: "Please confirm all 3 required documents in the checklist.",
+          statusPending: "Pending Kiosk Scrutiny",
+          statusVerification: "Under Tehsildar Verification",
+          statusApproved: "Approved",
+          statusRejected: "Rejected",
+          toastSubmitted: "Application submitted successfully!",
+          toastCopied: "Application ID copied to clipboard!",
+          toastUpdated: "Application status updated!",
+          toastReset: "Demo records restored to defaults.",
+          footerMain: "Submitted as e-Governance Mini Project | B.Tech / Diploma CSE (5th Semester) | Developed by: Girish Mohve (Roll No: 24023C04017) | Govt. Polytechnic College, Khirsadoh (RGPV)",
+          footerSub: "Academic G2C Prototype inspired by MPOnline & e-District Madhya Pradesh | Works 100% offline with LocalStorage persistence"
+        },
+        hi: {
+          skipToMain: "मुख्य सामग्री पर जाएं",
+          govtTag: "मध्य प्रदेश शासन | नागरिक सेवा पोर्टल",
+          portalTitle: "एमपीऑनलाइन — नागरिक ई-गवर्नेंस पोर्टल (G2C प्रोटोटाइप)",
+          portalSubtitle: "विज्ञान एवं प्रौद्योगिकी विभाग, मध्य प्रदेश शासन (शैक्षणिक प्रोटोटाइप)",
+          sealText: "GIGW एवं डिजिटल इंडिया अनुरूप",
+          tickerBadge: "सूचनाएं",
+          tickerItems: [
+            "ई-डिस्ट्रिक्ट मूल निवासी एवं आय प्रमाण पत्र की समय-सीमा घटाकर 7 कार्य दिवस की गई।",
+            "समग्र ई-केवाईसी एवं परिवार प्रोफ़ाइल सुधार अब ₹20 निर्धारित शुल्क पर ऑनलाइन उपलब्ध।",
+            "किसी भी MP2026XXXX आवेदन की लाइव स्थिति जांचें और डिजिटल प्रमाण पत्र डाउनलोड करें।",
+            "सीएम हेल्पलाइन / लोक शिकायत पंजीकरण मध्य प्रदेश के सभी नागरिकों के लिए निःशुल्क है।"
+          ],
+          navServices: "नागरिक सेवाएं",
+          navTrack: "आवेदन की स्थिति",
+          navInfo: "ई-गवर्नेंस जानकारी",
+          navAdmin: "कियोस्क / अधिकारी लॉगिन",
+          statTotalLabel: "पंजीकृत कुल आवेदन",
+          statTotalSub: "लाइव पोर्टल रजिस्ट्री",
+          statServicesLabel: "सक्रिय G2C सेवाएं",
+          statServicesSub: "ई-डिस्ट्रिक्ट एवं समग्र",
+          statSlaLabel: "औसत समय-सीमा (SLA)",
+          statSlaValue: "7 दिवस",
+          statSlaSub: "म.प्र. लोक सेवा गारंटी",
+          statModeLabel: "पोर्टल मोड",
+          statModeValue: "G2C / कियोस्क",
+          statModeSub: "नागरिक स्व-सेवा",
+          servicesHeading: "ऑनलाइन नागरिक सेवा निर्देशिका",
+          servicesSubheading: "ऑनलाइन आवेदन करने और तुरंत डिजिटल पावती प्राप्त करने के लिए नीचे दी गई मध्य प्रदेश ई-डिस्ट्रिक्ट या समग्र सेवा चुनें।",
+          feeLabel: "निर्धारित शुल्क",
+          slaLabel: "समय-सीमा (SLA)",
+          daysUnit: "कार्य दिवस",
+          freeLabel: "निःशुल्क",
+          docsLabel: "आवश्यक दस्तावेज़:",
+          applyBtn: "आवेदन करें",
+          trackHeading: "आवेदन की स्थिति ट्रैक करें",
+          trackSubheading: "लाइव चरण देखने और स्वीकृत प्रमाण पत्र डाउनलोड करने के लिए अपना 10-अंकीय आवेदन क्रमांक (जैसे MP20261001) दर्ज करें।",
+          trackInputLabel: "आवेदन क्रमांक",
+          trackPlaceholder: "आवेदन क्रमांक दर्ज करें (जैसे MP20261001)",
+          trackBtn: "स्थिति जांचें",
+          sampleTry: "त्वरित परीक्षण आईडी:",
+          trackEmptyTitle: "स्थिति देखने के लिए आवेदन क्रमांक दर्ज करें",
+          trackEmptyDesc: "ऊपर दिए गए सैंपल आईडी चुनें या नागरिक सेवाओं से नया आवेदन सबमिट करें।",
+          trackNotFoundTitle: "कोई रिकॉर्ड नहीं मिला",
+          trackNotFoundDesc: "कृपया सही आवेदन क्रमांक (प्रारूप: MP2026XXXX) जांचें और पुनः प्रयास करें।",
+          step1Title: "आवेदन सबमिट हुआ",
+          step1Sub: "डिजिटल पावती जारी",
+          step2Title: "कियोस्क जांच लंबित",
+          step2Sub: "आधार एवं दस्तावेज़ परीक्षण",
+          step3Title: "तहसीलदार सत्यापन अधीन",
+          step3Sub: "राजस्व अधिकारी समीक्षा",
+          step4Title: "स्वीकृत / प्रमाण पत्र तैयार",
+          step4Sub: "डिजिटल हस्ताक्षरित जारी",
+          step4RejectedTitle: "आवेदन अस्वीकृत",
+          step4RejectedSub: "अधिकारी की टिप्पणी नीचे देखें",
+          downloadCertBtn: "डिजिटल प्रमाण पत्र डाउनलोड करें",
+          lblApplicant: "आवेदक का नाम",
+          lblGuardian: "पिता / पति का नाम",
+          lblService: "आवेदित सेवा",
+          lblDistrict: "जिला",
+          lblAadhaar: "समग्र / आधार",
+          lblSubmitted: "आवेदन दिनांक",
+          lblStatus: "वर्तमान स्थिति",
+          lblRemarks: "अधिकारी टिप्पणी",
+          lblFee: "शुल्क भुगतान",
+          infoHeading: "ई-गवर्नेंस ढांचा एवं पोर्टल ऑडिट",
+          infoSubheading: "राष्ट्रीय ई-गवर्नेंस योजना (NeGP), SMART शासन और GIGW मानकों का इस एमपीऑनलाइन G2C प्रोटोटाइप पर शैक्षणिक विवरण।",
+          modelsTitle: "1. मुख्य ई-गवर्नेंस मॉडल",
+          modelsIntro: "यह पोर्टल डिजिटल इंडिया के अंतर्गत दो प्रमुख सेवा वितरण मॉडलों को प्रदर्शित करता है:",
+          modelG2C: "G2C (सरकार से नागरिक): नागरिक सीधे 6 सरकारी सेवाएं देख सकते हैं, पारदर्शी शुल्क/समय-सीमा जान सकते हैं, ऑनलाइन आवेदन कर पावती प्राप्त कर सकते हैं और लाइव स्थिति ट्रैक कर सकते हैं।",
+          modelG2G: "G2G (सरकार से सरकार): कियोस्क ऑपरेटर (दस्तावेज़ जांच) और तहसीलदार / राजस्व अधिकारी (अंतिम स्वीकृति एवं डिजिटल प्रमाण पत्र) के बीच आंतरिक सत्यापन कार्यप्रवाह।",
+          negpTitle: "2. NeGP, ई-डिस्ट्रिक्ट MMP एवं GIGW मानक",
+          negpItem1: "ई-डिस्ट्रिक्ट मिशन मोड प्रोजेक्ट: म.प्र. लोक सेवा गारंटी अधिनियम के अंतर्गत मूल निवासी, आय, जाति एवं जन्म/मृत्यु प्रमाण पत्र सेवाएं।",
+          negpItem2: "GIGW सुगम्यता अनुपालन: द्विभाषी इंटरफ़ेस (English / हिन्दी), A-/A/A+ फ़ॉन्ट आकार नियंत्रण, 44px टच बटन और उच्च कंट्रास्ट।",
+          negpItem3: "जीरो-डिपेंडेंसी आर्किटेक्चर: ऑफलाइन मूल्यांकन के लिए शुद्ध HTML5, CSS3 और Vanilla JS + LocalStorage पर निर्मित।",
+          smartTitle: "3. SMART गवर्नेंस सिद्धांतों का क्रियान्वयन",
+          smartS: "सरल (Simple)",
+          smartSDesc: "सरल द्विभाषी फॉर्म, स्पष्ट दस्तावेज़ सूची और मोबाइल-अनुकूल 44px नियंत्रण।",
+          smartM: "नैतिक (Moral)",
+          smartMDesc: "निर्धारित शुल्क (₹20–₹40 या निःशुल्क) से मध्यस्थता एवं अतिरिक्त शुल्क की समाप्ति।",
+          smartA: "जवाबदेह (Accountable)",
+          smartADesc: "प्रत्येक आवेदन पर अद्वितीय MP2026XXXX क्रमांक और अधिकारी टिप्पणी दर्ज होती है।",
+          smartR: "संवेदनशील (Responsive)",
+          smartRDesc: "निर्धारित SLA समय-सीमा (3 से 15 दिन) और अद्यतन सूचना टिकर।",
+          smartT: "पारदर्शी (Transparent)",
+          smartTDesc: "4-चरणीय लाइव स्थिति ट्रैकर तथा तुरंत प्रिंट होने वाली पावती व प्रमाण पत्र।",
+          archTitle: "4. संपूर्ण G2C एवं G2G कार्यप्रवाह संरचना",
+          adminHeading: "कियोस्क / अधिकारी एडमिन पैनल",
+          adminSubheading: "नागरिक आवेदनों की जांच, सत्यापन, स्वीकृति या अस्वीकृति के लिए एमपीऑनलाइन कियोस्क ऑपरेटर एवं राजस्व अधिकारी पैनल।",
+          pinTitle: "अधिकारी प्रमाणीकरण आवश्यक",
+          pinDesc: "आवेदन रिकॉर्ड देखने के लिए 4-अंकीय कियोस्क / अधिकारी सुरक्षा पिन दर्ज करें।",
+          pinHint: "डेमो मूल्यांकन पिन: 1234",
+          pinLabel: "सुरक्षा पिन",
+          pinUnlockBtn: "अधिकारी पैनल खोलें",
+          pinErrorMsg: "अमान्य पिन। कृपया डेमो पिन (1234) दर्ज करें।",
+          filterAllStatus: "सभी स्थितियां",
+          filterAllDistricts: "सभी जिले",
+          adminSearchPlaceholder: "आईडी, आवेदक नाम या सेवा से खोजें...",
+          resetDemoBtn: "डेमो डेटा रीसेट करें",
+          lockBtn: "पैनल लॉक करें",
+          resetConfirmText: "क्या आप 3 डिफ़ॉल्ट सैंपल आवेदन बहाल करना और नए जोड़े गए आवेदन हटाना चाहते हैं?",
+          confirmResetBtn: "हाँ, रीसेट करें",
+          cancelBtn: "रद्द करें",
+          thAppId: "आवेदन आईडी व दिनांक",
+          thApplicant: "आवेदक व मोबाइल",
+          thService: "सेवा व जिला",
+          thCurrentStatus: "वर्तमान स्थिति",
+          thOfficerAction: "अधिकारी कार्यप्रवाह अद्यतन",
+          updateBtn: "सहेजें",
+          viewTrackerBtn: "ट्रैकर में देखें",
+          remarksPlaceholder: "सत्यापन या अस्वीकृति टिप्पणी लिखें...",
+          noRecordsFound: "वर्तमान खोज या फ़िल्टर के अनुसार कोई आवेदन नहीं मिला।",
+          modalApplyTitle: "नागरिक सेवा आवेदन पत्र",
+          modalCertTitle: "आधिकारिक डिजिटल प्रमाण पत्र पूर्वावलोकन",
+          formFullName: "आवेदक का पूरा नाम",
+          formGuardianName: "पिता / पति का नाम",
+          formAadhaar: "12-अंकीय समग्र / आधार संख्या",
+          formMobile: "मोबाइल नंबर (10 अंक)",
+          formDistrict: "जिला",
+          selectDistrict: "-- जिला चुनें --",
+          formAddress: "पूरा पता / वार्ड / ग्राम",
+          formDocsTitle: "दस्तावेज़ अपलोड सत्यापन सूची (सिम्युलेटेड)",
+          docAadhaar: "आधार कार्ड",
+          docDecl: "स्व-घोषणा पत्र",
+          docAddress: "पता प्रमाण",
+          submitAppBtn: "आवेदन सबमिट करें और पावती प्राप्त करें",
+          receiptTitle: "आधिकारिक डिजिटल आवेदन पावती",
+          receiptSubtitle: "एमपीऑनलाइन ई-डिस्ट्रिक्ट नागरिक पोर्टल (G2C)",
+          copyIdBtn: "आवेदन आईडी कॉपी करें",
+          printReceiptBtn: "पावती प्रिंट / सेव करें",
+          trackNowBtn: "इस आवेदन को ट्रैक करें",
+          closeBtn: "बंद करें",
+          errName: "कृपया आवेदक का पूरा नाम दर्ज करें (न्यूनतम 3 अक्षर)।",
+          errGuardian: "कृपया पिता / पति का नाम दर्ज करें (न्यूनतम 3 अक्षर)।",
+          errAadhaar: "कृपया मान्य 12-अंकीय समग्र या आधार संख्या दर्ज करें।",
+          errMobile: "कृपया मान्य 10-अंकीय मोबाइल नंबर दर्ज करें।",
+          errDistrict: "कृपया जिला चुनें।",
+          errAddress: "कृपया पूरा पता / वार्ड दर्ज करें (न्यूनतम 5 अक्षर)।",
+          errDocs: "कृपया सूची में सभी 3 आवश्यक दस्तावेज़ों की पुष्टि करें।",
+          statusPending: "कियोस्क जांच लंबित",
+          statusVerification: "तहसीलदार सत्यापन अधीन",
+          statusApproved: "स्वीकृत",
+          statusRejected: "अस्वीकृत",
+          toastSubmitted: "आवेदन सफलतापूर्वक सबमिट हो गया!",
+          toastCopied: "आवेदन क्रमांक कॉपी हो गया!",
+          toastUpdated: "आवेदन की स्थिति अपडेट हो गई!",
+          toastReset: "डेमो डेटा सफलतापूर्वक रीसेट हो गया।",
+          footerMain: "ई-गवर्नेंस मिनी प्रोजेक्ट के रूप में प्रस्तुत | बी.टेक / डिप्लोमा सीएसई (5वां सेमेस्टर) | विकासकर्ता: गिरीश मोहवे (रोल नं: 24023C04017) | शासकीय पॉलिटेक्निक महाविद्यालय, खिरसाडोह (RGPV)",
+          footerSub: "एमपीऑनलाइन एवं ई-डिस्ट्रिक्ट मध्य प्रदेश से प्रेरित शैक्षणिक G2C प्रोटोटाइप | LocalStorage के साथ 100% ऑफलाइन कार्यशील"
+        }
+      };
+
+      const STATUS_MAP = {
+        "Pending Kiosk Scrutiny": { cls: "status-pending", key: "statusPending", step: 2 },
+        "Under Tehsildar Verification": { cls: "status-verification", key: "statusVerification", step: 3 },
+        "Approved": { cls: "status-approved", key: "statusApproved", step: 4 },
+        "Rejected": { cls: "status-rejected", key: "statusRejected", step: 4 }
+      };
+
+      let state = {
+        lang: "en",
+        fontSizePx: 16,
+        activeTab: "services",
+        adminUnlocked: false,
+        lastTrackedId: "",
+        activeService: null
+      };
+
+      // LocalStorage Helpers
+      function loadApplications() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_APPLICATIONS));
+            return JSON.parse(JSON.stringify(SEED_APPLICATIONS));
+          }
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_APPLICATIONS));
+            return JSON.parse(JSON.stringify(SEED_APPLICATIONS));
+          }
+          return parsed;
+        } catch (e) {
+          return JSON.parse(JSON.stringify(SEED_APPLICATIONS));
+        }
+      }
+
+      function saveApplications(apps) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+        } catch (e) {
+          // Fallback silently if storage quota blocked
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function t(key) {
+        return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+      }
+
+      function formatDateTime(iso) {
+        try {
+          const d = new Date(iso);
+          return d.toLocaleString(state.lang === "hi" ? "hi-IN" : "en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+        } catch (e) {
+          return iso;
+        }
+      }
+
+      function formatStatusLabel(status) {
+        const meta = STATUS_MAP[status];
+        return meta ? t(meta.key) : status;
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById("toastBox");
+        box.textContent = msg;
+        box.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          box.classList.remove("show");
+        }, 3000);
+      }
+
+      function generateUniqueId(apps) {
+        const existing = new Set(apps.map(a => a.id));
+        let id = "";
+        let guard = 0;
+        do {
+          const rand = Math.floor(1000 + Math.random() * 9000);
+          id = "MP2026" + rand;
+          guard++;
+        } while (existing.has(id) && guard < 100);
+        return id;
+      }
+
+      // Render Ticker
+      function renderTicker() {
+        const track = document.getElementById("tickerTrack");
+        const items = I18N[state.lang].tickerItems;
+        const html = items.map(text => `<span>&#9670; ${escapeHtml(text)}</span>`).join("");
+        track.innerHTML = html + html;
+      }
+
+      // Render Stats & Services
+      function renderServicesTab() {
+        const apps = loadApplications();
+        document.getElementById("statTotalApps").textContent = String(apps.length);
+
+        const grid = document.getElementById("servicesGrid");
+        grid.innerHTML = SERVICES.map(svc => {
+          const title = state.lang === "hi" ? svc.nameHi : svc.nameEn;
+          const desc = state.lang === "hi" ? svc.descHi : svc.descEn;
+          const docs = state.lang === "hi" ? svc.docsHi : svc.docsEn;
+          const feeText = svc.fee === 0 ? t("freeLabel") : `₹${svc.fee}`;
+
+          return `
+            <article class="service-card">
+              <div>
+                <div class="service-top">
+                  <div class="service-icon" aria-hidden="true">${svc.icon}</div>
+                  <span class="service-code">${escapeHtml(svc.code)}</span>
+                </div>
+                <h3 class="service-title" style="margin-top:12px;">${escapeHtml(title)}</h3>
+                <p class="service-desc">${escapeHtml(desc)}</p>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div class="service-meta">
+                  <div class="meta-item">
+                    <span class="meta-label">${escapeHtml(t("feeLabel"))}</span>
+                    <span class="meta-val tabular">${escapeHtml(feeText)}</span>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-label">${escapeHtml(t("slaLabel"))}</span>
+                    <span class="meta-val tabular">${svc.sla} ${escapeHtml(t("daysUnit"))}</span>
+                  </div>
+                </div>
+                <div class="docs-badge">
+                  <span><strong>${escapeHtml(t("docsLabel"))}</strong> ${escapeHtml(docs)}</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-full apply-service-btn" data-service-id="${escapeHtml(svc.id)}">
+                  ${escapeHtml(t("applyBtn"))} &rarr;
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll(".apply-service-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            openApplyModal(btn.getAttribute("data-service-id"));
+          });
+        });
+      }
+
+      // Application Modal
+      function openApplyModal(serviceId) {
+        const svc = SERVICES.find(s => s.id === serviceId);
+        if (!svc) return;
+        state.activeService = svc;
+
+        const title = state.lang === "hi" ? svc.nameHi : svc.nameEn;
+        const feeText = svc.fee === 0 ? t("freeLabel") : `₹${svc.fee}`;
+
+        const body = document.getElementById("applyModalBody");
+        body.innerHTML = `
+          <div class="service-banner">
+            <div>
+              <strong style="color:var(--navy); font-size:1.05rem;">${escapeHtml(title)}</strong>
+              <div style="font-size:0.85rem; color:var(--text-muted);" class="mono">${escapeHtml(svc.code)} &middot; ${svc.sla} ${escapeHtml(t("daysUnit"))}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">${escapeHtml(t("feeLabel"))}</div>
+              <strong style="color:var(--saffron); font-size:1.15rem;" class="tabular">${escapeHtml(feeText)}</strong>
+            </div>
+          </div>
+
+          <form id="applicationForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="appFullName">${escapeHtml(t("formFullName"))} <span class="req-star">*</span></label>
+                <input type="text" id="appFullName" autocomplete="name" placeholder="e.g. Aarav Patel" />
+                <div class="field-error" id="errFullName"></div>
+              </div>
+              <div class="form-group">
+                <label for="appGuardian">${escapeHtml(t("formGuardianName"))} <span class="req-star">*</span></label>
+                <input type="text" id="appGuardian" placeholder="e.g. Ramesh Patel" />
+                <div class="field-error" id="errGuardian"></div>
+              </div>
+              <div class="form-group">
+                <label for="appAadhaar">${escapeHtml(t("formAadhaar"))} <span class="req-star">*</span></label>
+                <input type="text" id="appAadhaar" class="mono" inputmode="numeric" maxlength="14" placeholder="1234-5678-9012" />
+                <div class="field-error" id="errAadhaar"></div>
+              </div>
+              <div class="form-group">
+                <label for="appMobile">${escapeHtml(t("formMobile"))} <span class="req-star">*</span></label>
+                <input type="tel" id="appMobile" class="mono" inputmode="numeric" maxlength="10" placeholder="9876543210" />
+                <div class="field-error" id="errMobile"></div>
+              </div>
+              <div class="form-group">
+                <label for="appDistrict">${escapeHtml(t("formDistrict"))} <span class="req-star">*</span></label>
+                <select id="appDistrict">
+                  <option value="">${escapeHtml(t("selectDistrict"))}</option>
+                  <option value="Chhindwara">Chhindwara</option>
+                  <option value="Bhopal">Bhopal</option>
+                  <option value="Indore">Indore</option>
+                  <option value="Jabalpur">Jabalpur</option>
+                  <option value="Gwalior">Gwalior</option>
+                </select>
+                <div class="field-error" id="errDistrict"></div>
+              </div>
+              <div class="form-group full">
+                <label for="appAddress">${escapeHtml(t("formAddress"))} <span class="req-star">*</span></label>
+                <textarea id="appAddress" placeholder="House No, Ward / Mohalla, Tehsil, District"></textarea>
+                <div class="field-error" id="errAddress"></div>
+              </div>
+              <div class="form-group full">
+                <label>${escapeHtml(t("formDocsTitle"))} <span class="req-star">*</span></label>
+                <div class="doc-checklist">
+                  <label class="check-item"><input type="checkbox" name="docCheck" value="Aadhaar Card" /> <span>${escapeHtml(t("docAadhaar"))}</span></label>
+                  <label class="check-item"><input type="checkbox" name="docCheck" value="Self-Declaration" /> <span>${escapeHtml(t("docDecl"))}</span></label>
+                  <label class="check-item"><input type="checkbox" name="docCheck" value="Address Proof" /> <span>${escapeHtml(t("docAddress"))}</span></label>
+                </div>
+                <div class="field-error" id="errDocs"></div>
+              </div>
+            </div>
+            <div class="modal-actions">
+              <button type="submit" class="btn btn-primary" style="flex:1 1 240px;">${escapeHtml(t("submitAppBtn"))}</button>
+              <button type="button" class="btn btn-outline" id="cancelApplyBtn">${escapeHtml(t("cancelBtn"))}</button>
+            </div>
+          </form>
+        `;
+
+        // Auto-format 12-digit Samagra/Aadhaar into XXXX-XXXX-XXXX while typing
+        const aadhaarInput = document.getElementById("appAadhaar");
+        aadhaarInput.addEventListener("input", () => {
+          const digits = aadhaarInput.value.replace(/\D/g, "").slice(0, 12);
+          const parts = [];
+          for (let i = 0; i < digits.length; i += 4) {
+            parts.push(digits.slice(i, i + 4));
+          }
+          aadhaarInput.value = parts.join("-");
+        });
+
+        const mobileInput = document.getElementById("appMobile");
+        mobileInput.addEventListener("input", () => {
+          mobileInput.value = mobileInput.value.replace(/\D/g, "").slice(0, 10);
+        });
+
+        document.getElementById("cancelApplyBtn").addEventListener("click", closeApplyModal);
+        document.getElementById("applicationForm").addEventListener("submit", handleApplicationSubmit);
+
+        const modal = document.getElementById("applyModal");
+        modal.classList.add("open");
+        document.getElementById("appFullName").focus();
+      }
+
+      function closeApplyModal() {
+        const modal = document.getElementById("applyModal");
+        modal.classList.remove("open", "print-active");
+      }
+
+      function handleApplicationSubmit(e) {
+        e.preventDefault();
+        const svc = state.activeService;
+        if (!svc) return;
+
+        const fullNameEl = document.getElementById("appFullName");
+        const guardianEl = document.getElementById("appGuardian");
+        const aadhaarEl = document.getElementById("appAadhaar");
+        const mobileEl = document.getElementById("appMobile");
+        const districtEl = document.getElementById("appDistrict");
+        const addressEl = document.getElementById("appAddress");
+        const docBoxes = Array.from(document.querySelectorAll('input[name="docCheck"]:checked'));
+
+        // Reset error states
+        [fullNameEl, guardianEl, aadhaarEl, mobileEl, districtEl, addressEl].forEach(el => el.classList.remove("input-invalid"));
+        ["errFullName", "errGuardian", "errAadhaar", "errMobile", "errDistrict", "errAddress", "errDocs"].forEach(id => {
+          document.getElementById(id).textContent = "";
+        });
+
+        let valid = true;
+        const fullName = fullNameEl.value.trim();
+        const guardianName = guardianEl.value.trim();
+        const aadhaarDigits = aadhaarEl.value.replace(/\D/g, "");
+        const mobileDigits = mobileEl.value.replace(/\D/g, "");
+        const district = districtEl.value.trim();
+        const address = addressEl.value.trim();
+
+        if (fullName.length < 3) {
+          fullNameEl.classList.add("input-invalid");
+          document.getElementById("errFullName").textContent = t("errName");
+          valid = false;
+        }
+        if (guardianName.length < 3) {
+          guardianEl.classList.add("input-invalid");
+          document.getElementById("errGuardian").textContent = t("errGuardian");
+          valid = false;
+        }
+        if (aadhaarDigits.length !== 12) {
+          aadhaarEl.classList.add("input-invalid");
+          document.getElementById("errAadhaar").textContent = t("errAadhaar");
+          valid = false;
+        }
+        if (!/^[6-9]\d{9}$/.test(mobileDigits)) {
+          mobileEl.classList.add("input-invalid");
+          document.getElementById("errMobile").textContent = t("errMobile");
+          valid = false;
+        }
+        if (!district) {
+          districtEl.classList.add("input-invalid");
+          document.getElementById("errDistrict").textContent = t("errDistrict");
+          valid = false;
+        }
+        if (address.length < 5) {
+          addressEl.classList.add("input-invalid");
+          document.getElementById("errAddress").textContent = t("errAddress");
+          valid = false;
+        }
+        if (docBoxes.length < 3) {
+          document.getElementById("errDocs").textContent = t("errDocs");
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        const apps = loadApplications();
+        const newId = generateUniqueId(apps);
+        const nowIso = new Date().toISOString();
+        const maskedAadhaar = "XXXX-XXXX-" + aadhaarDigits.slice(-4);
+
+        const newRecord = {
+          id: newId,
+          serviceId: svc.id,
+          serviceCode: svc.code,
+          serviceNameEn: svc.nameEn,
+          serviceNameHi: svc.nameHi,
+          fee: svc.fee,
+          sla: svc.sla,
+          applicantName: fullName,
+          guardianName: guardianName,
+          aadhaarMask: maskedAadhaar,
+          mobile: mobileDigits,
+          district: district,
+          address: address,
+          docs: docBoxes.map(b => b.value),
+          status: "Pending Kiosk Scrutiny",
+          remarks: "Submitted online via MPOnline G2C Citizen Portal. Awaiting Kiosk scrutiny.",
+          submittedAt: nowIso,
+          updatedAt: nowIso
+        };
+
+        apps.unshift(newRecord);
+        saveApplications(apps);
+
+        renderServicesTab();
+        renderSampleChips();
+        if (state.adminUnlocked) renderAdminTable();
+
+        showToast(t("toastSubmitted"));
+        renderReceiptInModal(newRecord);
+      }
+
+      function renderReceiptInModal(record) {
+        const svcTitle = state.lang === "hi" ? record.serviceNameHi : record.serviceNameEn;
+        const feeText = record.fee === 0 ? t("freeLabel") : `₹${record.fee}`;
+        const body = document.getElementById("applyModalBody");
+
+        body.innerHTML = `
+          <div class="receipt-box">
+            <div class="receipt-head">
+              <div>
+                <div style="font-size:0.78rem; font-weight:700; color:var(--saffron); text-transform:uppercase;">${escapeHtml(t("receiptSubtitle"))}</div>
+                <h4 style="margin:2px 0 0; font-size:1.15rem; color:var(--navy);">${escapeHtml(t("receiptTitle"))}</h4>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Application ID</div>
+                <div class="mono" style="font-size:1.15rem; font-weight:800; color:var(--navy);">${escapeHtml(record.id)}</div>
+              </div>
+            </div>
+
+            <table class="receipt-table">
+              <tbody>
+                <tr><th>${escapeHtml(t("lblService"))}</th><td><strong>${escapeHtml(svcTitle)}</strong> <span class="mono">(${escapeHtml(record.serviceCode)})</span></td></tr>
+                <tr><th>${escapeHtml(t("lblApplicant"))}</th><td>${escapeHtml(record.applicantName)}</td></tr>
+                <tr><th>${escapeHtml(t("lblGuardian"))}</th><td>${escapeHtml(record.guardianName)}</td></tr>
+                <tr><th>${escapeHtml(t("lblAadhaar"))}</th><td class="mono">${escapeHtml(record.aadhaarMask)}</td></tr>
+                <tr><th>${escapeHtml(t("lblDistrict"))}</th><td>${escapeHtml(record.district)}</td></tr>
+                <tr><th>${escapeHtml(t("lblFee"))}</th><td class="tabular">${escapeHtml(feeText)}</td></tr>
+                <tr><th>${escapeHtml(t("slaLabel"))}</th><td class="tabular">${record.sla} ${escapeHtml(t("daysUnit"))}</td></tr>
+                <tr><th>${escapeHtml(t("lblSubmitted"))}</th><td class="tabular">${escapeHtml(formatDateTime(record.submittedAt))}</td></tr>
+                <tr><th>${escapeHtml(t("lblStatus"))}</th><td><span class="status-tag status-pending">${escapeHtml(formatStatusLabel(record.status))}</span></td></tr>
+              </tbody>
+            </table>
+
+            <p style="margin:0; font-size:0.8125rem; color:var(--text-muted);">
+              Note: Keep your Application ID <strong class="mono">${escapeHtml(record.id)}</strong> safe for tracking progress in the "Track Application" tab.
+            </p>
+          </div>
+
+          <div class="modal-actions no-print">
+            <button type="button" class="btn btn-primary" id="copyAppIdBtn">${escapeHtml(t("copyIdBtn"))}</button>
+            <button type="button" class="btn btn-navy" id="printReceiptBtn">${escapeHtml(t("printReceiptBtn"))}</button>
+            <button type="button" class="btn btn-outline" id="trackFromReceiptBtn">${escapeHtml(t("trackNowBtn"))}</button>
+            <button type="button" class="btn btn-outline" id="closeReceiptBtn">${escapeHtml(t("closeBtn"))}</button>
+          </div>
+        `;
+
+        document.getElementById("copyAppIdBtn").addEventListener("click", () => {
+          copyToClipboard(record.id);
+        });
+
+        document.getElementById("printReceiptBtn").addEventListener("click", () => {
+          const applyModal = document.getElementById("applyModal");
+          const certModal = document.getElementById("certModal");
+          certModal.classList.remove("print-active");
+          applyModal.classList.add("print-active");
+          window.print();
+        });
+
+        document.getElementById("trackFromReceiptBtn").addEventListener("click", () => {
+          closeApplyModal();
+          switchTab("track");
+          document.getElementById("trackInput").value = record.id;
+          renderTrackResult(record.id);
+        });
+
+        document.getElementById("closeReceiptBtn").addEventListener("click", closeApplyModal);
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(t("toastCopied") + " (" + text + ")");
+          }).catch(() => {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(t("toastCopied") + " (" + text + ")");
+        } catch (e) {
+          showToast(text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Track Application Tab
+      function renderSampleChips() {
+        const apps = loadApplications();
+        const container = document.getElementById("sampleChipsContainer");
+        const chips = apps.slice(0, 6).map(app => {
+          return `<button type="button" class="chip-btn sample-id-chip" data-id="${escapeHtml(app.id)}"><span>${escapeHtml(app.id)}</span></button>`;
+        }).join("");
+
+        container.innerHTML = `<span class="sample-label">${escapeHtml(t("sampleTry"))}</span> ${chips}`;
+        container.querySelectorAll(".sample-id-chip").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-id");
+            document.getElementById("trackInput").value = id;
+            renderTrackResult(id);
+          });
+        });
+      }
+
+      function renderTrackResult(rawId) {
+        const query = (rawId || "").trim().toUpperCase();
+        state.lastTrackedId = query;
+        const area = document.getElementById("trackResultArea");
+
+        if (!query) {
+          area.innerHTML = `
+            <div class="panel-card" style="text-align:center; padding:32px 20px;">
+              <h3 style="margin:0 0 6px; color:var(--navy);">${escapeHtml(t("trackEmptyTitle"))}</h3>
+              <p style="margin:0; color:var(--text-muted);">${escapeHtml(t("trackEmptyDesc"))}</p>
+            </div>
+          `;
+          return;
+        }
+
+        const apps = loadApplications();
+        const record = apps.find(a => a.id.toUpperCase() === query);
+
+        if (!record) {
+          area.innerHTML = `
+            <div class="panel-card" style="border-top:4px solid var(--red); text-align:center; padding:28px 20px;">
+              <h3 style="margin:0 0 6px; color:var(--red);">${escapeHtml(t("trackNotFoundTitle"))} (${escapeHtml(query)})</h3>
+              <p style="margin:0; color:var(--text-muted);">${escapeHtml(t("trackNotFoundDesc"))}</p>
+            </div>
+          `;
+          return;
+        }
+
+        const statusMeta = STATUS_MAP[record.status] || STATUS_MAP["Pending Kiosk Scrutiny"];
+        const svcTitle = state.lang === "hi" ? record.serviceNameHi : record.serviceNameEn;
+        const feeText = record.fee === 0 ? t("freeLabel") : `₹${record.fee}`;
+        const isRejected = record.status === "Rejected";
+        const isApproved = record.status === "Approved";
+
+        function stepClass(stepIndex) {
+          if (isRejected) {
+            if (stepIndex < 4) return "done";
+            return "rejected";
+          }
+          if (isApproved) return "done";
+          if (stepIndex < statusMeta.step) return "done";
+          if (stepIndex === statusMeta.step) return "current";
+          return "";
+        }
+
+        const step4Title = isRejected ? t("step4RejectedTitle") : t("step4Title");
+        const step4Sub = isRejected ? t("step4RejectedSub") : t("step4Sub");
+
+        area.innerHTML = `
+          <div class="panel-card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <div class="mono" style="font-size:0.875rem; color:var(--text-muted); font-weight:700;">${escapeHtml(record.id)} &middot; ${escapeHtml(record.serviceCode)}</div>
+                <h3 style="margin:2px 0 0; font-size:1.25rem; color:var(--navy);">${escapeHtml(svcTitle)}</h3>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+                <span class="status-tag ${statusMeta.cls}">${escapeHtml(formatStatusLabel(record.status))}</span>
+                ${isApproved ? `<button type="button" class="btn btn-primary" id="openCertBtn">${escapeHtml(t("downloadCertBtn"))}</button>` : ""}
+              </div>
+            </div>
+
+            <div class="stepper" aria-label="Application Workflow Progress">
+              <div class="step-node ${stepClass(1)}">
+                <div class="step-head">
+                  <span class="step-num">${stepClass(1) === "done" ? "&#10003;" : "1"}</span>
+                  <span class="step-title">${escapeHtml(t("step1Title"))}</span>
+                </div>
+                <span class="step-sub">${escapeHtml(t("step1Sub"))}</span>
+              </div>
+              <div class="step-node ${stepClass(2)}">
+                <div class="step-head">
+                  <span class="step-num">${stepClass(2) === "done" ? "&#10003;" : "2"}</span>
+                  <span class="step-title">${escapeHtml(t("step2Title"))}</span>
+                </div>
+                <span class="step-sub">${escapeHtml(t("step2Sub"))}</span>
+              </div>
+              <div class="step-node ${stepClass(3)}">
+                <div class="step-head">
+                  <span class="step-num">${stepClass(3) === "done" ? "&#10003;" : "3"}</span>
+                  <span class="step-title">${escapeHtml(t("step3Title"))}</span>
+                </div>
+                <span class="step-sub">${escapeHtml(t("step3Sub"))}</span>
+              </div>
+              <div class="step-node ${stepClass(4)}">
+                <div class="step-head">
+                  <span class="step-num">${isRejected ? "&#10005;" : (isApproved ? "&#10003;" : "4")}</span>
+                  <span class="step-title">${escapeHtml(step4Title)}</span>
+                </div>
+                <span class="step-sub">${escapeHtml(step4Sub)}</span>
+              </div>
+            </div>
+
+            <div class="details-grid">
+              <div class="detail-cell"><span>${escapeHtml(t("lblApplicant"))}</span><strong>${escapeHtml(record.applicantName)}</strong></div>
+              <div class="detail-cell"><span>${escapeHtml(t("lblGuardian"))}</span><strong>${escapeHtml(record.guardianName)}</strong></div>
+              <div class="detail-cell"><span>${escapeHtml(t("lblDistrict"))}</span><strong>${escapeHtml(record.district)}</strong></div>
+              <div class="detail-cell"><span>${escapeHtml(t("lblAadhaar"))}</span><strong class="mono">${escapeHtml(record.aadhaarMask)}</strong></div>
+              <div class="detail-cell"><span>${escapeHtml(t("lblFee"))}</span><strong class="tabular">${escapeHtml(feeText)}</strong></div>
+              <div class="detail-cell"><span>${escapeHtml(t("lblSubmitted"))}</span><strong class="tabular">${escapeHtml(formatDateTime(record.submittedAt))}</strong></div>
+              <div class="detail-cell" style="grid-column: 1 / -1;">
+                <span>${escapeHtml(t("lblRemarks"))}</span>
+                <strong>${escapeHtml(record.remarks || "-")}</strong>
+              </div>
+            </div>
+          </div>
+        `;
+
+        if (isApproved) {
+          document.getElementById("openCertBtn").addEventListener("click", () => {
+            openCertificateModal(record);
+          });
+        }
+      }
+
+      // Digital Certificate Preview Modal
+      function openCertificateModal(record) {
+        const svcTitle = state.lang === "hi" ? record.serviceNameHi : record.serviceNameEn;
+        const body = document.getElementById("certModalBody");
+        body.innerHTML = `
+          <div class="cert-frame">
+            <div class="cert-title">
+              <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="32" r="28" stroke="#0B2F5B" stroke-width="2.5" fill="#FFF4EC"/>
+                <path d="M32 14L36 24H28L32 14Z" fill="#E65100"/>
+                <rect x="20" y="26" width="24" height="16" rx="2" fill="#0B2F5B"/>
+                <path d="M24 31H40M24 36H34" stroke="#FFFFFF" stroke-width="2"/>
+              </svg>
+              <div style="font-size:0.85rem; font-weight:700; color:var(--saffron); margin-top:4px;">GOVERNMENT OF MADHYA PRADESH &middot; e-DISTRICT PORTAL</div>
+              <h4>${escapeHtml(svcTitle)}</h4>
+              <div class="mono" style="font-size:0.85rem; color:var(--text-muted);">Certificate No: MP-CERT-${escapeHtml(record.id)}</div>
+            </div>
+
+            <p style="font-size:0.95rem; line-height:1.65; color:var(--text);">
+              This is to certify that <strong>${escapeHtml(record.applicantName)}</strong>, Son/Daughter/Spouse of <strong>${escapeHtml(record.guardianName)}</strong>,
+              resident of <strong>${escapeHtml(record.address)}</strong>, District <strong>${escapeHtml(record.district)}</strong> (Madhya Pradesh),
+              has been duly verified under the e-District G2C/G2G workflow and is hereby granted this <strong>${escapeHtml(record.serviceNameEn)}</strong>.
+            </p>
+
+            <table class="receipt-table">
+              <tbody>
+                <tr><th>Application Reference ID</th><td class="mono"><strong>${escapeHtml(record.id)}</strong></td></tr>
+                <tr><th>Samagra / Aadhaar Reference</th><td class="mono">${escapeHtml(record.aadhaarMask)}</td></tr>
+                <tr><th>Issuing District</th><td>${escapeHtml(record.district)}, Madhya Pradesh</td></tr>
+                <tr><th>Approval Timestamp</th><td class="tabular">${escapeHtml(formatDateTime(record.updatedAt || record.submittedAt))}</td></tr>
+              </tbody>
+            </table>
+
+            <div class="cert-footer">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-label="Digital QR Verification Stamp">
+                  <rect width="56" height="56" rx="4" fill="#FFFFFF" stroke="#0B2F5B" stroke-width="1.5"/>
+                  <rect x="6" y="6" width="14" height="14" stroke="#0B2F5B" stroke-width="2" fill="none"/>
+                  <rect x="10" y="10" width="6" height="6" fill="#0B2F5B"/>
+                  <rect x="36" y="6" width="14" height="14" stroke="#0B2F5B" stroke-width="2" fill="none"/>
+                  <rect x="40" y="10" width="6" height="6" fill="#0B2F5B"/>
+                  <rect x="6" y="36" width="14" height="14" stroke="#0B2F5B" stroke-width="2" fill="none"/>
+                  <rect x="10" y="40" width="6" height="6" fill="#0B2F5B"/>
+                  <path d="M24 8h6v6h-6zM26 20h10v6H26zM24 30h6v10h-6zM36 28h12v6H36zM34 40h14v8H34z" fill="#0B2F5B"/>
+                </svg>
+                <div style="font-size:0.78rem; color:var(--text-muted);">
+                  Digitally Verified Record<br/>
+                  <span class="mono">${escapeHtml(record.id)}</span>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.85rem; font-weight:800; color:var(--green);">&#10003; Digitally Signed</div>
+                <div style="font-size:0.82rem; font-weight:700; color:var(--navy);">Tehsildar / Issuing Authority</div>
+                <div style="font-size:0.78rem; color:var(--text-muted);">District ${escapeHtml(record.district)}, Govt. of M.P.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-actions no-print">
+            <button type="button" class="btn btn-navy" id="printCertBtn">${escapeHtml(t("printReceiptBtn"))}</button>
+            <button type="button" class="btn btn-outline" id="closeCertBtn2">${escapeHtml(t("closeBtn"))}</button>
+          </div>
+        `;
+
+        document.getElementById("printCertBtn").addEventListener("click", () => {
+          document.getElementById("applyModal").classList.remove("print-active");
+          document.getElementById("certModal").classList.add("print-active");
+          window.print();
+        });
+        document.getElementById("closeCertBtn2").addEventListener("click", closeCertModal);
+
+        document.getElementById("certModal").classList.add("open");
+      }
+
+      function closeCertModal() {
+        const modal = document.getElementById("certModal");
+        modal.classList.remove("open", "print-active");
+      }
+
+      // Admin Panel
+      function renderAdminTable() {
+        const apps = loadApplications();
+
+        // Admin summary strip
+        const counts = {
+          total: apps.length,
+          pending: apps.filter(a => a.status === "Pending Kiosk Scrutiny").length,
+          verif: apps.filter(a => a.status === "Under Tehsildar Verification").length,
+          approved: apps.filter(a => a.status === "Approved").length
+        };
+
+        document.getElementById("adminStatsStrip").innerHTML = `
+          <div class="stat-card"><span class="stat-label">${escapeHtml(t("statTotalLabel"))}</span><span class="stat-value tabular">${counts.total}</span></div>
+          <div class="stat-card"><span class="stat-label">${escapeHtml(t("statusPending"))}</span><span class="stat-value tabular" style="color:var(--blue);">${counts.pending}</span></div>
+          <div class="stat-card"><span class="stat-label">${escapeHtml(t("statusVerification"))}</span><span class="stat-value tabular" style="color:var(--amber);">${counts.verif}</span></div>
+          <div class="stat-card"><span class="stat-label">${escapeHtml(t("statusApproved"))}</span><span class="stat-value tabular" style="color:var(--green);">${counts.approved}</span></div>
+        `;
+
+        const q = (document.getElementById("adminSearch").value || "").trim().toLowerCase();
+        const statusFilter = document.getElementById("adminStatusFilter").value;
+        const districtFilter = document.getElementById("adminDistrictFilter").value;
+
+        const filtered = apps.filter(a => {
+          const matchesQ = !q ||
+            a.id.toLowerCase().includes(q) ||
+            a.applicantName.toLowerCase().includes(q) ||
+            a.serviceNameEn.toLowerCase().includes(q) ||
+            a.serviceNameHi.toLowerCase().includes(q);
+          const matchesStatus = statusFilter === "ALL" || a.status === statusFilter;
+          const matchesDistrict = districtFilter === "ALL" || a.district === districtFilter;
+          return matchesQ && matchesStatus && matchesDistrict;
+        });
+
+        const tbody = document.getElementById("adminTableBody");
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted); font-weight:600;">${escapeHtml(t("noRecordsFound"))}</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(app => {
+          const stMeta = STATUS_MAP[app.status] || STATUS_MAP["Pending Kiosk Scrutiny"];
+          const svcTitle = state.lang === "hi" ? app.serviceNameHi : app.serviceNameEn;
+          const statuses = ["Pending Kiosk Scrutiny", "Under Tehsildar Verification", "Approved", "Rejected"];
+          const optionsHtml = statuses.map(s => `<option value="${escapeHtml(s)}" ${app.status === s ? "selected" : ""}>${escapeHtml(formatStatusLabel(s))}</option>`).join("");
+
+          return `
+            <tr data-row-id="${escapeHtml(app.id)}">
+              <td>
+                <div class="mono" style="font-weight:800; color:var(--navy);">${escapeHtml(app.id)}</div>
+                <div class="tabular" style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(formatDateTime(app.submittedAt))}</div>
+              </td>
+              <td>
+                <div style="font-weight:700; color:var(--text);">${escapeHtml(app.applicantName)}</div>
+                <div class="mono" style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(app.mobile)} &middot; ${escapeHtml(app.aadhaarMask)}</div>
+              </td>
+              <td>
+                <div style="font-weight:600; color:var(--navy);">${escapeHtml(svcTitle)}</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(app.district)}</div>
+              </td>
+              <td>
+                <span class="status-tag ${stMeta.cls}">${escapeHtml(formatStatusLabel(app.status))}</span>
+              </td>
+              <td>
+                <div class="action-cell">
+                  <div class="action-row">
+                    <select class="mini-input admin-status-select" aria-label="Change status for ${escapeHtml(app.id)}">
+                      ${optionsHtml}
+                    </select>
+                    <button type="button" class="btn btn-navy admin-save-btn" style="min-height:44px; padding:6px 12px; font-size:0.84rem;" data-id="${escapeHtml(app.id)}">${escapeHtml(t("updateBtn"))}</button>
+                  </div>
+                  <input type="text" class="mini-input admin-remarks-input" value="${escapeHtml(app.remarks || "")}" placeholder="${escapeHtml(t("remarksPlaceholder"))}" aria-label="Officer remarks for ${escapeHtml(app.id)}" />
+                  <button type="button" class="btn btn-outline admin-track-jump" style="min-height:44px; padding:6px 10px; font-size:0.8rem;" data-id="${escapeHtml(app.id)}">${escapeHtml(t("viewTrackerBtn"))} &rarr;</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll(".admin-save-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-id");
+            const row = btn.closest("tr");
+            const newStatus = row.querySelector(".admin-status-select").value;
+            const newRemarks = row.querySelector(".admin-remarks-input").value.trim();
+
+            const allApps = loadApplications();
+            const target = allApps.find(a => a.id === id);
+            if (target) {
+              target.status = newStatus;
+              target.remarks = newRemarks || `Status updated to ${newStatus} by Officer.`;
+              target.updatedAt = new Date().toISOString();
+              saveApplications(allApps);
+              renderAdminTable();
+              renderServicesTab();
+              if (state.lastTrackedId === id) {
+                renderTrackResult(id);
+              }
+              showToast(`${id}: ${t("toastUpdated")}`);
+            }
+          });
+        });
+
+        tbody.querySelectorAll(".admin-track-jump").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-id");
+            switchTab("track");
+            document.getElementById("trackInput").value = id;
+            renderTrackResult(id);
+          });
+        });
+      }
+
+      // Navigation Tab Switching
+      function switchTab(tabKey) {
+        state.activeTab = tabKey;
+        document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+          const active = btn.getAttribute("data-tab") === tabKey;
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        document.querySelectorAll(".tab-panel").forEach(panel => {
+          const active = panel.id === "panel-" + tabKey;
+          panel.classList.toggle("active", active);
+        });
+        if (tabKey === "services") renderServicesTab();
+        if (tabKey === "track") {
+          renderSampleChips();
+          if (state.lastTrackedId) renderTrackResult(state.lastTrackedId);
+        }
+        if (tabKey === "admin" && state.adminUnlocked) renderAdminTable();
+      }
+
+      // Bilingual Dynamic Translation
+      function applyLanguage(lang) {
+        state.lang = lang;
+        document.documentElement.lang = lang === "hi" ? "hi" : "en";
+
+        document.getElementById("langEnBtn").classList.toggle("active", lang === "en");
+        document.getElementById("langEnBtn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+        document.getElementById("langHiBtn").classList.toggle("active", lang === "hi");
+        document.getElementById("langHiBtn").setAttribute("aria-pressed", lang === "hi" ? "true" : "false");
+
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (I18N[lang][key] !== undefined) {
+            if (key.startsWith("model") || key.startsWith("negpItem")) {
+              el.innerHTML = I18N[lang][key].replace(/^([^:]+:)/, "<strong>$1</strong>");
+            } else {
+              el.textContent = I18N[lang][key];
+            }
+          }
+        });
+
+        document.getElementById("trackInput").placeholder = t("trackPlaceholder");
+        document.getElementById("adminSearch").placeholder = t("adminSearchPlaceholder");
+
+        renderTicker();
+        renderServicesTab();
+        renderSampleChips();
+        renderTrackResult(state.lastTrackedId);
+        if (state.adminUnlocked) renderAdminTable();
+      }
+
+      // Font Resizer (A-, A, A+)
+      function setFontSize(px) {
+        state.fontSizePx = Math.max(14, Math.min(18, px));
+        document.documentElement.style.fontSize = state.fontSizePx + "px";
+        document.getElementById("fontDecBtn").classList.toggle("active", state.fontSizePx === 14);
+        document.getElementById("fontResetBtn").classList.toggle("active", state.fontSizePx === 16);
+        document.getElementById("fontIncBtn").classList.toggle("active", state.fontSizePx === 18);
+      }
+
+      // Initialize Event Listeners
+      function init() {
+        loadApplications();
+        renderTicker();
+        renderServicesTab();
+        renderSampleChips();
+        renderTrackResult("");
+
+        // Tab buttons
+        document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            switchTab(btn.getAttribute("data-tab"));
+          });
+        });
+
+        // Language toggle
+        document.getElementById("langEnBtn").addEventListener("click", () => applyLanguage("en"));
+        document.getElementById("langHiBtn").addEventListener("click", () => applyLanguage("hi"));
+
+        // Font controls
+        document.getElementById("fontDecBtn").addEventListener("click", () => setFontSize(14));
+        document.getElementById("fontResetBtn").addEventListener("click", () => setFontSize(16));
+        document.getElementById("fontIncBtn").addEventListener("click", () => setFontSize(18));
+
+        // Track form
+        document.getElementById("trackForm").addEventListener("submit", e => {
+          e.preventDefault();
+          renderTrackResult(document.getElementById("trackInput").value);
+        });
+
+        // PIN Gate
+        document.getElementById("pinForm").addEventListener("submit", e => {
+          e.preventDefault();
+          const pinInput = document.getElementById("pinInput");
+          const pinErr = document.getElementById("pinError");
+          if (pinInput.value.trim() === ADMIN_PIN) {
+            state.adminUnlocked = true;
+            pinErr.textContent = "";
+            pinInput.classList.remove("input-invalid");
+            pinInput.value = "";
+            document.getElementById("adminPinGate").style.display = "none";
+            document.getElementById("adminDashboard").style.display = "block";
+            renderAdminTable();
+          } else {
+            pinErr.textContent = t("pinErrorMsg");
+            pinInput.classList.add("input-invalid");
+          }
+        });
+
+        document.getElementById("lockAdminBtn").addEventListener("click", () => {
+          state.adminUnlocked = false;
+          document.getElementById("adminDashboard").style.display = "none";
+          document.getElementById("adminPinGate").style.display = "block";
+          document.getElementById("resetConfirmBar").style.display = "none";
+        });
+
+        // Admin filters
+        document.getElementById("adminSearch").addEventListener("input", renderAdminTable);
+        document.getElementById("adminStatusFilter").addEventListener("change", renderAdminTable);
+        document.getElementById("adminDistrictFilter").addEventListener("change", renderAdminTable);
+
+        // Reset demo data inline confirmation
+        document.getElementById("resetDemoBtn").addEventListener("click", () => {
+          document.getElementById("resetConfirmBar").style.display = "flex";
+        });
+        document.getElementById("cancelResetBtn").addEventListener("click", () => {
+          document.getElementById("resetConfirmBar").style.display = "none";
+        });
+        document.getElementById("confirmResetBtn").addEventListener("click", () => {
+          saveApplications(JSON.parse(JSON.stringify(SEED_APPLICATIONS)));
+          document.getElementById("resetConfirmBar").style.display = "none";
+          renderAdminTable();
+          renderServicesTab();
+          renderSampleChips();
+          if (state.lastTrackedId) renderTrackResult(state.lastTrackedId);
+          showToast(t("toastReset"));
+        });
+
+        // Modal close controls & backdrop click & Escape key
+        document.getElementById("closeApplyModal").addEventListener("click", closeApplyModal);
+        document.getElementById("closeCertModal").addEventListener("click", closeCertModal);
+
+        document.getElementById("applyModal").addEventListener("click", e => {
+          if (e.target.id === "applyModal") closeApplyModal();
+        });
+        document.getElementById("certModal").addEventListener("click", e => {
+          if (e.target.id === "certModal") closeCertModal();
+        });
+        document.addEventListener("keydown", e => {
+          if (e.key === "Escape") {
+            closeApplyModal();
+            closeCertModal();
+          }
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</body>
+</html>
